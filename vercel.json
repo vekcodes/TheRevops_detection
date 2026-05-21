@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/scrape.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "api/therevops.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    { "src": "/api/scrape",    "dest": "/api/scrape.py" },
+    { "src": "/api/info",      "dest": "/api/scrape.py" },
+    { "src": "/api/therevops", "dest": "/api/therevops.py" },
+    { "src": "/",              "dest": "/api/therevops.py" }
+  ]
+}
